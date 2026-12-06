@@ -114,9 +114,24 @@
 
 
       } else {
-        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "1920px";
-        fullscreenContainer.style.height = "1080px";
+        // Desktop style: Fit a 16:9 game container cleanly inside the current browser viewport
+        function resizeGameContainer() {
+          const maxWidth = window.innerWidth - 32;
+          const maxHeight = window.innerHeight - 64; // leaves room for the Unity footer bar
+          let width = maxWidth;
+          let height = Math.round(width * 9 / 16);
+
+          if (height > maxHeight) {
+            height = maxHeight;
+            width = Math.round(height * 16 / 9);
+          }
+
+          fullscreenContainer.style.width = width + "px";
+          fullscreenContainer.style.height = height + "px";
+        }
+
+        resizeGameContainer();
+        window.addEventListener("resize", resizeGameContainer);
       }
 
 
